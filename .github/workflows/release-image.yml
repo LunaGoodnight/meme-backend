@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       IMAGE: ghcr.io/lunagoodnight/meme-backend:${{ github.sha }}
+      IMAGE_LATEST: ghcr.io/lunagoodnight/meme-backend:latest
     steps:
       - uses: actions/checkout@v6
         with:
@@ -30,5 +31,7 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ${{ env.IMAGE }}
+          tags: |
+            ${{ env.IMAGE }}
+            ${{ env.IMAGE_LATEST }}
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}

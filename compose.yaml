@@ -1,6 +1,6 @@
 services:
   api:
-    build: .
+    image: ghcr.io/lunagoodnight/meme-backend:latest  # Pull the GitHub Actions-built image. Never build on the VPS.
     container_name: meme-api
     restart: unless-stopped
     ports:
